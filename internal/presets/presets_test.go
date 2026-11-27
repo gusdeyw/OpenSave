@@ -193,6 +193,11 @@ func TestResolveNames_UsesResolverAndCachesResult(t *testing.T) {
 	sc := &Scanner{
 		CacheFile:          cacheFile,
 		SteamUserdataPaths: []string{userdata},
+		// No real Steam libraries or launcher folders: on a machine with
+		// installed games their AppIDs would reach the resolver too.
+		SteamRoots:        []string{},
+		EpicManifestDirs:  []string{},
+		InstallParentDirs: []string{},
 		ResolveAppName: func(appID string) string {
 			calls++
 			if appID == "99999999" {
